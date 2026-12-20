@@ -52,7 +52,11 @@ function Handy.speed_multiplier.is_uncapped()
 		and Handy.controls.is_module_enabled(Handy.cc.dangerous_actions_speed_multiplier_uncap)
 end
 function Handy.speed_multiplier.is_active_state()
-	if Handy.UI.data.speed_n_animations_preview or Handy.cc.speed_multiplier_active_states.value == 1 then
+	if
+		Handy.UI.data.speed_n_animations_preview
+		or Handy.cc.speed_multiplier_active_states.value == 1
+		or Handy.ARGS.hand_was_played
+	then
 		return true
 	end
 	local state = Handy.speed_multiplier.active_states[Handy.cc.speed_multiplier_active_states.value]

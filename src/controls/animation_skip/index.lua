@@ -42,7 +42,7 @@ function Handy.animation_skip.is_active_state()
 	if
 		Handy.UI.data.speed_n_animations_preview
 		or Handy.cc.animation_skip_active_states.value == 1
-		or Handy.animation_skip.hand_was_played
+		or Handy.ARGS.hand_was_played
 	then
 		return true
 	end

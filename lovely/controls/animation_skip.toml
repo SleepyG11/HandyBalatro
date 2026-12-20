@@ -263,13 +263,13 @@ inc_career_stat('c_hands_played', 1)
 '''
 position = "before"
 payload = '''
-Handy.animation_skip.hand_was_played = true
+Handy.ARGS.hand_was_played = true
 G.E_MANAGER:add_event(Event({
     trigger = 'immediate',
     blocking = false,
     no_delete = true,
     func = function()
-        Handy.animation_skip.hand_was_played = nil
+        Handy.ARGS.hand_was_played = nil
         return true
     end
 }))
