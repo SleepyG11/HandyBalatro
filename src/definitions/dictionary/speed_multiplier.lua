@@ -158,7 +158,7 @@ Handy.API.Dictionary({
 	parent = "speed_multiplier",
 	order = 7,
 
-	keywords = { "auto toggle automatic during round hand only" },
+	keywords = { "auto toggle automatic during round hand only scoring on" },
 	get_module = function(self)
 		return Handy.cc.speed_multiplier_active_states
 	end,

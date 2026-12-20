@@ -167,7 +167,7 @@ Handy.API.Dictionary({
 	parent = "animation_skip",
 	order = 7,
 
-	keywords = { "auto toggle automatic during round hand only" },
+	keywords = { "auto toggle automatic during round hand only scoring on" },
 	get_module = function(self)
 		return Handy.cc.animation_skip_active_states
 	end,
