@@ -120,6 +120,7 @@ end
 function Handy.animation_skip.get_value()
 	if
 		Handy.animation_skip.temp_disabled
+		or Handy.ARGS.deleting_run
 		or not Handy.animation_skip.is_active_state()
 		or not Handy.b_is_mod_active()
 		or Handy.disabled_in_mp_check(Handy.animation_skip.is_disabled_by_mp)
