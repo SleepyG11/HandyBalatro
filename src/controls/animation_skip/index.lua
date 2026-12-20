@@ -20,7 +20,6 @@ Handy.animation_skip = {
 		},
 		[3] = {
 			[G.STATES.HAND_PLAYED] = true,
-			[G.STATES.DRAW_TO_HAND] = true,
 			[G.STATES.NEW_ROUND] = true,
 		},
 	},
