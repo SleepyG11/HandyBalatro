@@ -5,7 +5,7 @@ Handy.speed_multiplier = {
 
 	selectable_options = {
 		"1x",
-		"1.25x",
+		"1.2x",
 		"1.5x",
 		"2x",
 		"4x",
@@ -16,6 +16,25 @@ Handy.speed_multiplier = {
 		"128x",
 		"256x",
 		"512x",
+	},
+
+	sound_states = {
+		[G.STATES.HAND_PLAYED] = true,
+		[G.STATES.NEW_ROUND] = true,
+	},
+
+	active_states = {
+		[1] = {},
+		[2] = {
+			[G.STATES.SELECTING_HAND] = true,
+			[G.STATES.HAND_PLAYED] = true,
+			[G.STATES.DRAW_TO_HAND] = true,
+			[G.STATES.NEW_ROUND] = true,
+		},
+		[3] = {
+			[G.STATES.HAND_PLAYED] = true,
+			[G.STATES.NEW_ROUND] = true,
+		},
 	},
 }
 
@@ -32,12 +51,24 @@ function Handy.speed_multiplier.is_uncapped()
 		and not Handy.b_is_in_multiplayer()
 		and Handy.controls.is_module_enabled(Handy.cc.dangerous_actions_speed_multiplier_uncap)
 end
+function Handy.speed_multiplier.is_active_state()
+	if
+		Handy.UI.data.speed_n_animations_preview
+		or Handy.cc.speed_multiplier_active_states.value == 1
+		or Handy.ARGS.hand_was_played
+	then
+		return true
+	end
+	local state = Handy.speed_multiplier.active_states[Handy.cc.speed_multiplier_active_states.value]
+	return state[G.TAROT_INTERRUPT or G.STATE] or false
+end
 
 --- Value
 
 Handy.speed_multiplier.value = 1
 Handy.speed_multiplier.buffered_value = nil
 Handy.speed_multiplier.value_text = "1x"
+Handy.speed_multiplier.mute_sound_value = 1
 Handy.speed_multiplier.queue_retriggers_count = 0
 Handy.speed_multiplier.buffered_queue_retriggers_count = nil
 Handy.speed_multiplier.temp_disabled = false
@@ -101,14 +132,22 @@ end
 function Handy.speed_multiplier.get_value()
 	if
 		Handy.speed_multiplier.temp_disabled
+		or Handy.ARGS.deleting_run
+		or not Handy.speed_multiplier.is_active_state()
 		or not Handy.b_is_mod_active()
 		or Handy.disabled_in_mp_check(Handy.speed_multiplier.is_disabled_by_mp)
 		or not Handy.controls.is_module_enabled(Handy.cc.speed_multiplier)
 	then
+		Handy.speed_multiplier.mute_sound_value = 1
 		return 1, 0
 	end
-	return Handy.speed_multiplier.get_limited_value(),
-		(G.SCORING_COROUTINE and 0) or Handy.speed_multiplier.queue_retriggers_count
+	local retriggers_count = (G.SCORING_COROUTINE and 0) or Handy.speed_multiplier.queue_retriggers_count
+	if retriggers_count > 0 then
+		Handy.speed_multiplier.mute_sound_value = math.pow(math.max(retriggers_count + 1, 16), 0.32)
+	else
+		Handy.speed_multiplier.mute_sound_value = 1
+	end
+	return Handy.speed_multiplier.get_limited_value(), retriggers_count
 end
 function Handy.speed_multiplier.get_buffered_value()
 	if Handy.speed_multiplier.buffered_value then
@@ -124,14 +163,17 @@ function Handy.speed_multiplier.show_notif()
 		and not Handy.speed_multiplier.temp_disabled
 	local level = is_dangerous and 2 or 3
 	Handy.UI.state_panel.display(function(state)
+		local is_disabled = false
 		local text = Handy.L.variable("Handy_gamespeed_multiplier", { Handy.speed_multiplier.value_text })
 
 		if Handy.disabled_in_mp_check(Handy.speed_multiplier.is_disabled_by_mp) then
 			text = text .. " " .. Handy.L.variable("Handy_disabled_in_mp")
+			is_disabled = true
 		elseif
 			Handy.speed_multiplier.temp_disabled or not Handy.controls.is_module_enabled(Handy.cc.speed_multiplier)
 		then
 			text = text .. " " .. Handy.L.variable("Handy_temp_disabled")
+			is_disabled = true
 		end
 
 		state.items.change_speed_multiplier = {
@@ -147,7 +189,20 @@ function Handy.speed_multiplier.show_notif()
 					Handy.UI.utils.format_number(retriggers_amount + 1),
 				}),
 				hold = false,
-				order = 5.1,
+				order = 5.025,
+			}
+		end
+		if not is_disabled and Handy.cc.speed_multiplier_active_states.value > 1 then
+			state.items.speed_multiplier_active_state = {
+				text = Handy.L.brackets(
+					Handy.L.dictionary(
+						"handy_speed_multiplier_active_states",
+						Handy.cc.speed_multiplier_active_states.value
+					)
+				),
+				hold = false,
+				order = 5.05,
+				dangerous = is_dangerous,
 			}
 		end
 		return true

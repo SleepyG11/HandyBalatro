@@ -9,6 +9,20 @@ Handy.animation_skip = {
 	ANIMATIONS = 3,
 	EVERYTHING = 4,
 	UNSAFE = 5,
+
+	active_states = {
+		[1] = {},
+		[2] = {
+			[G.STATES.SELECTING_HAND] = true,
+			[G.STATES.HAND_PLAYED] = true,
+			[G.STATES.DRAW_TO_HAND] = true,
+			[G.STATES.NEW_ROUND] = true,
+		},
+		[3] = {
+			[G.STATES.HAND_PLAYED] = true,
+			[G.STATES.NEW_ROUND] = true,
+		},
+	},
 }
 
 -- Filters
@@ -23,6 +37,17 @@ function Handy.animation_skip.can_dangerous()
 	return Handy.b_is_dangerous_actions_active()
 		and not Handy.b_is_in_multiplayer()
 		and Handy.controls.is_module_enabled(Handy.cc.dangerous_actions_animation_skip_unsafe)
+end
+function Handy.animation_skip.is_active_state()
+	if
+		Handy.UI.data.speed_n_animations_preview
+		or Handy.cc.animation_skip_active_states.value == 1
+		or Handy.ARGS.hand_was_played
+	then
+		return true
+	end
+	local state = Handy.animation_skip.active_states[Handy.cc.animation_skip_active_states.value]
+	return state[G.TAROT_INTERRUPT or G.STATE] or false
 end
 
 Handy.animation_skip.queues_to_skip = {
@@ -66,6 +91,9 @@ Handy.animation_skip.buffered_value = nil
 Handy.animation_skip.value_text = ""
 Handy.animation_skip.temp_disabled = false
 
+function Handy.animation_skip.clear_buffer()
+	Handy.animation_skip.buffered_value = nil
+end
 function Handy.animation_skip.localize_value()
 	Handy.animation_skip.value_text = Handy.L.dictionary("handy_animation_skip_levels", Handy.animation_skip.value)
 end
@@ -95,6 +123,7 @@ function Handy.animation_skip.get_value()
 	if
 		Handy.animation_skip.temp_disabled
 		or Handy.ARGS.deleting_run
+		or not Handy.animation_skip.is_active_state()
 		or not Handy.b_is_mod_active()
 		or Handy.disabled_in_mp_check(Handy.animation_skip.is_disabled_by_mp)
 		or not Handy.controls.is_module_enabled(Handy.cc.animation_skip)
@@ -117,12 +146,15 @@ function Handy.animation_skip.show_notif(dx)
 	local level = (is_dangerous and not Handy.animation_skip.temp_disabled) and 2 or 3
 
 	Handy.UI.state_panel.display(function(state)
+		local is_disabled = false
 		local text = Handy.L.variable("Handy_animation_skip", { Handy.animation_skip.value_text })
 		local mp_check = Handy.disabled_in_mp_check(Handy.animation_skip.is_disabled_by_mp)
 		if mp_check then
 			text = text .. " " .. Handy.L.variable("Handy_disabled_in_mp")
+			is_disabled = true
 		elseif Handy.animation_skip.temp_disabled or not Handy.controls.is_module_enabled(Handy.cc.animation_skip) then
 			text = text .. " " .. Handy.L.variable("Handy_temp_disabled")
+			is_disabled = true
 		end
 		state.items.change_animation_skip = {
 			text = text,
@@ -130,6 +162,19 @@ function Handy.animation_skip.show_notif(dx)
 			order = 4,
 			dangerous = is_dangerous,
 		}
+		if not is_disabled and Handy.cc.animation_skip_active_states.value > 1 then
+			state.items.animation_skip_active_state = {
+				text = Handy.L.brackets(
+					Handy.L.dictionary(
+						"handy_animation_skip_active_states",
+						Handy.cc.animation_skip_active_states.value
+					)
+				),
+				hold = false,
+				order = 4.025,
+				dangerous = is_dangerous,
+			}
+		end
 		if not Handy.animation_skip.can_dangerous() and dx > 0 and value == Handy.animation_skip.EVERYTHING then
 			state.items.prevent_animation_skip_unsafe = {
 				text = Handy.L.dictionary("ph_handy_notif_animation_skip_unsafe_disabled"),
@@ -229,7 +274,7 @@ end
 Handy.e_mitter.on("update", function(dt)
 	Handy.animation_skip.mute_ease_dollars = 0
 	if G.STATE ~= G.STATES.HAND_PLAYED then
-		Handy.animation_skip.buffered_value = nil
+		Handy.animation_skip.clear_buffer()
 		Handy.animation_skip.dollars_buffer_cleared = false
 	end
 	if Handy.animation_skip.ease_dollars_buffer ~= 0 then

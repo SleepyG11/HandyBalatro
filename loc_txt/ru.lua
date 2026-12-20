@@ -295,6 +295,14 @@ return {
 					"при запуске игры",
 				},
 			},
+			animation_skip_active_states = {
+				name = "Пропуск анимаций: время активности",
+				text = {},
+				unlock = {
+					"Автоматически отключать функцию",
+					"за пределами раунда или подсчёта очков",
+				},
+			},
 			-- []
 			animation_skip_increase = {
 				name = { "Пропуск анимаций: увеличить" },
@@ -353,6 +361,15 @@ return {
 				unlock = {
 					"В приоритете над значением",
 					"при запуске игры",
+				},
+			},
+			-- []
+			speed_multiplier_active_states = {
+				name = "Множитель скорости: время активности",
+				text = {},
+				unlock = {
+					"Автоматически отключать функцию",
+					"за пределами раунда или подсчёта очков",
 				},
 			},
 			-- []
@@ -1255,6 +1272,7 @@ return {
 
 			["Updater"] = "Обновления мода",
 			["Updater Settings"] = "Настройки",
+			["Speed n Animations More"] = "Другое",
 		},
 		v_dictionary = {
 			Handy_version_by = "v#1# от #2#",
@@ -1471,6 +1489,17 @@ return {
 			handy_gamepad_2step_select = "для выбора",
 			handy_gamepad_2step_adjust = "для настройки",
 			handy_gamepad_2step_deselect = "для снятия выбора",
+
+			handy_speed_multiplier_active_states = {
+				"Всегда активно",
+				"Только раунд",
+				"Только подсчёт очков",
+			},
+			handy_animation_skip_active_states = {
+				"Всегда активно",
+				"Только раунд",
+				"Только подсчёт очков",
+			},
 		},
 	},
 }

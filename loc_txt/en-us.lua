@@ -295,6 +295,15 @@ return {
 				},
 			},
 			-- []
+			animation_skip_active_states = {
+				name = "Animation Skip: Active states",
+				text = {},
+				unlock = {
+					"Automatically disable feature",
+					"outside of round or hand scoring",
+				},
+			},
+			-- []
 			animation_skip_increase = {
 				name = { "Animations Skip: Increase" },
 				text = {},
@@ -351,6 +360,15 @@ return {
 				text = {},
 				unlock = {
 					"Overrides game startup value",
+				},
+			},
+			-- []
+			speed_multiplier_active_states = {
+				name = "Speed Multiplier: Active states",
+				text = {},
+				unlock = {
+					"Automatically disable feature",
+					"outside of round or hand scoring",
 				},
 			},
 			-- []
@@ -1268,6 +1286,7 @@ return {
 			["Updater"] = "Mod updates",
 			["Thunderstore"] = "Thunderstore",
 			["Updater Settings"] = "Settings",
+			["Speed n Animations More"] = "More",
 		},
 		v_dictionary = {
 			Handy_version_by = "v#1# by #2#",
@@ -1487,6 +1506,17 @@ return {
 			handy_gamepad_2step_select = "to select",
 			handy_gamepad_2step_adjust = "to adjust",
 			handy_gamepad_2step_deselect = "to deselect",
+
+			handy_speed_multiplier_active_states = {
+				"Always active",
+				"During round only",
+				"During scoring only",
+			},
+			handy_animation_skip_active_states = {
+				"Always active",
+				"During round only",
+				"During scoring only",
+			},
 		},
 	},
 }
