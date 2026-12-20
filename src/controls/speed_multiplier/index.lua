@@ -132,6 +132,7 @@ end
 function Handy.speed_multiplier.get_value()
 	if
 		Handy.speed_multiplier.temp_disabled
+		or Handy.ARGS.deleting_run
 		or not Handy.speed_multiplier.is_active_state()
 		or not Handy.b_is_mod_active()
 		or Handy.disabled_in_mp_check(Handy.speed_multiplier.is_disabled_by_mp)

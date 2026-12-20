@@ -2,10 +2,12 @@
 local game_delete_run_ref = Game.delete_run
 function Game:delete_run(...)
 	Handy.ARGS.deleting_run = true
-	Handy.animation_skip.buffered_value = nil
+	Handy.animation_skip.clear_buffer()
+	Handy.speed_multiplier.clear_buffer()
 	local r = game_delete_run_ref(self, ...)
 	Handy.ARGS.deleting_run = nil
-	Handy.animation_skip.buffered_value = nil
+	Handy.animation_skip.clear_buffer()
+	Handy.speed_multiplier.clear_buffer()
 	return r
 end
 

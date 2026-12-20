@@ -91,6 +91,9 @@ Handy.animation_skip.buffered_value = nil
 Handy.animation_skip.value_text = ""
 Handy.animation_skip.temp_disabled = false
 
+function Handy.animation_skip.clear_buffer()
+	Handy.animation_skip.buffered_value = nil
+end
 function Handy.animation_skip.localize_value()
 	Handy.animation_skip.value_text = Handy.L.dictionary("handy_animation_skip_levels", Handy.animation_skip.value)
 end
@@ -271,7 +274,7 @@ end
 Handy.e_mitter.on("update", function(dt)
 	Handy.animation_skip.mute_ease_dollars = 0
 	if G.STATE ~= G.STATES.HAND_PLAYED then
-		Handy.animation_skip.buffered_value = nil
+		Handy.animation_skip.clear_buffer()
 		Handy.animation_skip.dollars_buffer_cleared = false
 	end
 	if Handy.animation_skip.ease_dollars_buffer ~= 0 then
