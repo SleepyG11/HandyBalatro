@@ -64,6 +64,7 @@ end
 Handy.speed_multiplier.value = 1
 Handy.speed_multiplier.buffered_value = nil
 Handy.speed_multiplier.value_text = "1x"
+Handy.speed_multiplier.mute_sound_value = 1
 Handy.speed_multiplier.queue_retriggers_count = 0
 Handy.speed_multiplier.buffered_queue_retriggers_count = nil
 Handy.speed_multiplier.temp_disabled = false
@@ -82,7 +83,13 @@ function Handy.speed_multiplier.clear_buffer()
 	Handy.speed_multiplier.buffered_queue_retriggers_count = nil
 end
 function Handy.speed_multiplier.update_queue_retriggers_count()
-	Handy.speed_multiplier.queue_retriggers_count = math.max(0, math.floor(Handy.speed_multiplier.value / 64) - 1)
+	local count = math.max(0, math.floor(Handy.speed_multiplier.value / 64) - 1)
+	Handy.speed_multiplier.queue_retriggers_count = count
+	if count > 0 then
+		Handy.speed_multiplier.mute_sound_value = math.pow(math.max(count + 1, 16), 0.32)
+	else
+		Handy.speed_multiplier.mute_sound_value = 1
+	end
 end
 
 function Handy.speed_multiplier.localize_value()

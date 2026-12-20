@@ -96,10 +96,7 @@ end
 local old_play_sound = play_sound
 function play_sound(code, pitch, vol, ...)
 	if Handy.speed_multiplier.sound_states[G.STATE] and not G.SETTINGS.paused then
-		local _, retriggers = Handy.speed_multiplier.get_buffered_value()
-		if retriggers > 0 then
-			vol = (vol or 1) / math.pow(math.max(retriggers + 1, 16), 0.33)
-		end
+		vol = (vol or 1) / Handy.speed_multiplier.mute_sound_value
 	end
 	return old_play_sound(code, pitch, vol, ...)
 end
