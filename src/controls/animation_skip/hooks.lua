@@ -1,6 +1,4 @@
--- Run deletion
--- Skipping animations while a run is torn down can run event funcs after the
--- UI they touch is removed. Deletion is instant anyway, so don't skip anything.
+-- No need for skipping animations for already instant thing
 local game_delete_run_ref = Game.delete_run
 function Game:delete_run(...)
 	Handy.ARGS.deleting_run = true
