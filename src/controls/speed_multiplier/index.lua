@@ -87,13 +87,7 @@ function Handy.speed_multiplier.clear_buffer()
 	Handy.speed_multiplier.buffered_queue_retriggers_count = nil
 end
 function Handy.speed_multiplier.update_queue_retriggers_count()
-	local count = math.max(0, math.floor(Handy.speed_multiplier.value / 64) - 1)
-	Handy.speed_multiplier.queue_retriggers_count = count
-	if count > 0 then
-		Handy.speed_multiplier.mute_sound_value = math.pow(math.max(count + 1, 16), 0.32)
-	else
-		Handy.speed_multiplier.mute_sound_value = 1
-	end
+	Handy.speed_multiplier.queue_retriggers_count = math.max(0, math.floor(Handy.speed_multiplier.value / 64) - 1)
 end
 
 function Handy.speed_multiplier.localize_value()
@@ -143,10 +137,16 @@ function Handy.speed_multiplier.get_value()
 		or Handy.disabled_in_mp_check(Handy.speed_multiplier.is_disabled_by_mp)
 		or not Handy.controls.is_module_enabled(Handy.cc.speed_multiplier)
 	then
+		Handy.speed_multiplier.mute_sound_value = 1
 		return 1, 0
 	end
-	return Handy.speed_multiplier.get_limited_value(),
-		(G.SCORING_COROUTINE and 0) or Handy.speed_multiplier.queue_retriggers_count
+	local retriggers_count = (G.SCORING_COROUTINE and 0) or Handy.speed_multiplier.queue_retriggers_count
+	if retriggers_count > 0 then
+		Handy.speed_multiplier.mute_sound_value = math.pow(math.max(retriggers_count + 1, 16), 0.32)
+	else
+		Handy.speed_multiplier.mute_sound_value = 1
+	end
+	return Handy.speed_multiplier.get_limited_value(), retriggers_count
 end
 function Handy.speed_multiplier.get_buffered_value()
 	if Handy.speed_multiplier.buffered_value then
