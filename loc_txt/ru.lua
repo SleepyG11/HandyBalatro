@@ -1272,6 +1272,7 @@ return {
 
 			["Updater"] = "Обновления мода",
 			["Updater Settings"] = "Настройки",
+			["Speed n Animations More"] = "Другое",
 		},
 		v_dictionary = {
 			Handy_version_by = "v#1# от #2#",
