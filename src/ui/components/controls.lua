@@ -224,9 +224,9 @@ function Handy.UI.CP.settings_option_cycle(item)
 	local oc_values = item_oc:get_values()
 
 	local args = {
-		w = 3.5,
+		w = 4,
 		h = 0.4,
-		text_scale = 0.425,
+		text_scale = 0.45,
 		label = nil,
 		scale = 0.51,
 		colour = item_oc.colour,
