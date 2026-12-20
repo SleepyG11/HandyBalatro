@@ -18,6 +18,11 @@ Handy.speed_multiplier = {
 		"512x",
 	},
 
+	sound_states = {
+		[G.STATES.HAND_PLAYED] = true,
+		[G.STATES.NEW_ROUND] = true,
+	},
+
 	active_states = {
 		[1] = {},
 		[2] = {
