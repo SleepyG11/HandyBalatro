@@ -16,6 +16,12 @@ function G.FUNCS.run_info(...)
 	return run_info_ref(...)
 end
 
+local skip_booster_ref = G.FUNCS.skip_booster
+function G.FUNCS.skip_booster(...)
+	Handy.regular_keybinds.booster_pack_skipped = true
+	return skip_booster_ref(...)
+end
+
 Handy.e_mitter.on("game_load", function()
 	G.njy_keybind = nil
 	if MP and G.FUNCS.lobby_info then

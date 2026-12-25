@@ -128,7 +128,14 @@ if SMODS then
 	local last_booster
 	Handy.e_mitter.on("update", function()
 		if last_booster ~= SMODS.OPENED_BOOSTER and last_booster ~= nil then
-			Handy.regular_keybinds.booster_pack_skipped = nil
+			G.E_MANAGER:add_event(Event({
+				blocking = false,
+				no_delete = true,
+				func = function()
+					Handy.regular_keybinds.booster_pack_skipped = nil
+					return true
+				end,
+			}))
 		end
 		last_booster = SMODS.OPENED_BOOSTER
 	end)
