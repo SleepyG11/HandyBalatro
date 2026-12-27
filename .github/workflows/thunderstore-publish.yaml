@@ -19,6 +19,9 @@ jobs:
             - name: Remove auto-updater
               run: rm -rf ./src/core/updater
 
+            - name: Include Thunderstore-specific assets
+              run: cp -af .github/thunderstore-assets/. .
+
             - name: Publish to Thunderstore
               uses: GreenTF/upload-thunderstore-package@v4.3
               with:
