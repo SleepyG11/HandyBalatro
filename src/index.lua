@@ -30,7 +30,7 @@ end
 local old_quit = love.event.quit
 function love.event.quit(...)
 	Handy.e_mitter.emit("quit", ...)
-	old_quit(...)
+	return old_quit(...)
 end
 
 local old_tag_generate_ui = Tag.generate_UI
